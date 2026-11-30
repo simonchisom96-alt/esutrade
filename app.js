@@ -107,7 +107,13 @@
         <div class="form-note">Keep personal contact details private. Meet in a safe, public place when arranging an exchange. ESUTRADE is an independent student marketplace, not an official university service.</div>
         <button class="primary-btn" type="submit">Publish listing</button>
       </form>`);
-    $("#listingImages").addEventListener("change", (event) => {\n      const files = Array.from(event.target.files || []);\n      const preview = $("#listingImagePreview");\n      if (files.length > 5) { event.target.value = ""; preview.textContent = "Maximum 5 images."; return; }\n      preview.innerHTML = files.map(file => `<span>${escapeHTML(file.name)}</span>`).join("");\n    });\n    $("#listingForm").addEventListener("submit", async (event) => {
+    $("#listingImages").addEventListener("change", (event) => {
+      const files = Array.from(event.target.files || []);
+      const preview = $("#listingImagePreview");
+      if (files.length > 5) { event.target.value = ""; preview.textContent = "Maximum 5 images."; return; }
+      preview.innerHTML = files.map(file => `<span>${escapeHTML(file.name)}</span>`).join("");
+    });
+    $("#listingForm").addEventListener("submit", async (event) => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
       const item = {
