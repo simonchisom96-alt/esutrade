@@ -155,8 +155,27 @@
   function showDetails(id) {
     const item = listings.find((entry) => entry.id === id);
     if (!item) return;
-    openModal(`<span class="eyebrow green">${escapeHTML(item.category || "LISTING")}</span><h2>${escapeHTML(item.title)}</h2><p class="sub">${escapeHTML(item.description)}</p><div class="form-note"><b>${formatPrice(item.price)}</b><br>Posted by ${escapeHTML(item.sellerName || "ESUT seller")}${item.business ? " · Student business" : ""}</div><p class="sub">Ask questions and inspect an item before agreeing to buy. Never share passwords or verification codes.</p><button class="primary-btn" id="detailClose">Close details</button>`);
+    const canMakeSellerCode = !!item.sellerUid && item.sellerUid !== "local-demo";
+    const sellerCode = canMakeSellerCode ? "ESU-" + String(item.sellerUid).slice(-8).toUpperCase() : "LOCAL-PREVIEW";
+    const sellerUrl = canMakeSellerCode ? new URL("seller.html?uid=" + encodeURIComponent(item.sellerUid), location.href).toString() : "";
+    openModal(`<span class="eyebrow green">${escapeHTML(item.category || "LISTING")}</span><h2>${escapeHTML(item.title)}</h2><p class="sub">${escapeHTML(item.description)}</p><div class="form-note"><b>${formatPrice(item.price)}</b><br>Posted by ${escapeHTML(item.sellerName || "ESUT seller")}${item.business ? " · Student business" : ""}</div>
+      <section class="seller-code-panel"><strong>ESUTRADE SELLER CODE</strong><strong>${escapeHTML(sellerCode)}</strong><small>Use this code to identify and share this seller's public storefront.</small>
+      <div id="sellerQr" class="seller-qr"><span class="sub">${canMakeSellerCode ? "Tap below to generate seller QR" : "Seller QR is available after online account setup"}</span></div>
+      <div class="seller-code-actions">${canMakeSellerCode ? '<button type="button" id="makeSellerQr">Generate QR code</button><button type="button" id="copySellerCode">Copy seller code</button><a href="${escapeHTML(sellerUrl)}" target="_blank" rel="noopener">Open storefront</a>' : '<span>Demo listing — no permanent seller identity yet</span>'}</div></section>
+      <p class="sub">Ask questions and inspect an item before agreeing to buy. Never share passwords or verification codes.</p><button class="primary-btn" id="detailClose">Close details</button>`);
     $("#detailClose").onclick = closeModal;
+    if (canMakeSellerCode) {
+      $("#makeSellerQr").onclick = () => {
+        const box = $("#sellerQr");
+        box.innerHTML = "";
+        if (window.QRCode) new QRCode(box, {text:sellerUrl,width:170,height:170,colorDark:"#075b35",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+        else box.textContent = "QR library is unavailable. Open the storefront link instead.";
+      };
+      $("#copySellerCode").onclick = async () => {
+        try { await navigator.clipboard.writeText(sellerCode); toast("Seller code copied."); }
+        catch { toast("Copy is unavailable on this browser."); }
+      };
+    }
   }
   function showSaved() {
     const items = listings.filter((item) => saved.has(item.id));
@@ -222,6 +241,8 @@
   }
 
   render();
+  const launchScreen = $("#esutradeBoot");
+  if (launchScreen) setTimeout(() => launchScreen.classList.add("is-hidden"), 1300);
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
