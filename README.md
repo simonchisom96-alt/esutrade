@@ -79,3 +79,14 @@ Do not set `npm run build`: this repository has no package.json or framework bui
 - Chat lists are indexed privately at `userChats/{uid}`; room reads are restricted to members. Deploy the updated `database.rules.json` and `storage.rules` before testing cloud features.
 
 This is an original ESUTRADE implementation of familiar messaging/community workflows, not WhatsApp software or full feature parity. End-to-end encryption, voice/video calls, multi-device message sync, chat media attachments, message search/export and background push delivery are not yet implemented. Browser notifications work while the community page is open; true background push needs a separate ESUTRADE OneSignal app or equivalent. Admin claim assignment and live production testing remain deployment tasks.
+
+## Marketplace corrections and seller trust
+
+- The public marketplace no longer seeds or displays fabricated sample products. It renders only records read from `marketplace/listings`; an empty database intentionally shows an empty state.
+- The visible Google sign-in prompts have been removed from the marketplace landing page. When Firebase is configured, the page attempts Firebase anonymous authentication for a temporary browsing identity. No sign-in wall is shown. Anonymous authentication must be enabled in Firebase Console.
+- Posting a real cloud listing still requires the Firebase Web App configuration, Firebase Authentication (anonymous provider), Realtime Database rules and Storage rules to be configured. If these are missing, the form explains that the post was not published rather than pretending it was saved online.
+- New listings require a seller display name and a public meeting/pickup location. The form includes a Leaflet + OpenStreetMap picker, place search, map tap-to-pin and optional GPS selection. GPS is only requested when the seller taps the location button.
+- Buyers see the seller's meeting point, a small map and a Google Maps directions link when coordinates are supplied.
+- Listing images support up to five images, maximum 5 MB each.
+- Seller feedback is one rating per Firebase identity per seller, stored under `marketplace/sellerRatings/{sellerUid}/{reviewerUid}`. It is community feedback, not proof of a completed or verified purchase. Anonymous identities can be recreated, so ratings should not be treated as verified-purchase reviews.
+- The map provider and tile attribution are OpenStreetMap; the Google Maps URL is only used to hand off navigation. This follows the PDF's cost-conscious recommendation to use Leaflet/OpenStreetMap rather than paid Google Maps API map loads.
