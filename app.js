@@ -99,6 +99,7 @@
         <div class="form-note">Keep personal contact details private. Meet in a safe, public place when arranging an exchange. ESUTRADE is an independent student marketplace, not an official university service.</div>
         <button class="primary-btn" type="submit">Publish listing</button>
       </form>`);
+    if(window.L){setTimeout(()=>{const map=L.map("sellerMap").setView([6.5,7.5],7);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);let pin=null;const lat=$("#meetingLat"),lng=$("#meetingLng"),place=$("#meetingLocation"),hint=$("#mapHint");async function choosePoint(a,b,label){lat.value=a;lng.value=b;if(pin)pin.setLatLng([a,b]);else pin=L.marker([a,b],{draggable:true}).addTo(map);pin.on("dragend",()=>{const p=pin.getLatLng();lat.value=p.lat;lng.value=p.lng;hint.textContent="Meeting pin selected. Drag it to adjust the exact public meeting point."});if(label)place.value=label;hint.textContent="Meeting point selected. Drag the pin to adjust it.";map.setView([a,b],16)}map.on("click",e=>choosePoint(e.latlng.lat,e.latlng.lng));async function findPlace(){const q=$("#mapSearch").value.trim();if(!q)return;hint.textContent="Searching map…";try{const res=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(q));const rows=await res.json();if(!rows.length){hint.textContent="No match found. Try a more specific place name.";return}const p=rows[0];await choosePoint(Number(p.lat),Number(p.lon),p.display_name); }catch(e){hint.textContent="Map search failed. You can still tap the map to choose a point."}}$("#findMapPlace").onclick=findPlace;$("#mapSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findPlace()}});$("#useMyLocation").onclick=()=>{if(!navigator.geolocation){hint.textContent="Location is not available in this browser.";return}hint.textContent="Waiting for location permission…";navigator.geolocation.getCurrentPosition(p=>choosePoint(p.coords.latitude,p.coords.longitude,place.value||"Selected current location"),()=>hint.textContent="Location permission was not granted. Search for a public meeting point instead.",{enableHighAccuracy:true,timeout:12000})};map.invalidateSize()},180)}
     $("#listingImages").addEventListener("change", (event) => {
       const files = Array.from(event.target.files || []);
       const preview = $("#listingImagePreview");
@@ -170,11 +171,11 @@
     const item = listings.find((entry) => entry.id === id);
     if (!item) return;
     const canMakeSellerCode = !!item.sellerUid && item.sellerUid !== "local-demo";
-    const sellerCode = canMakeSellerCode ? "ESU-" + String(item.sellerUid).slice(-8).toUpperCase() : "LOCAL-PREVIEW";
+    const sellerCode = canMakeSellerCode ? "ESU-" + String(item.sellerUid).slice(-8).toUpperCase() : "SELLER PROFILE UNAVAILABLE";
     const sellerUrl = canMakeSellerCode ? new URL("seller.html?uid=" + encodeURIComponent(item.sellerUid), location.href).toString() : "";
     openModal(`<span class="eyebrow green">${escapeHTML(item.category || "LISTING")}</span><h2>${escapeHTML(item.title)}</h2><p class="sub">${escapeHTML(item.description)}</p><div class="form-note"><b>${formatPrice(item.price)}</b><br>Posted by ${escapeHTML(item.sellerName || "ESUT seller")}${item.business ? " · Student business" : ""}</div>${(item.imageURLs||[]).length?`<div class="listing-gallery">${item.imageURLs.slice(0,5).map(url=>`<img src="${escapeHTML(url)}" alt="${escapeHTML(item.title)}">`).join("")}</div>`:""}
       <section class="seller-code-panel"><strong>ESUTRADE SELLER CODE</strong><strong>${escapeHTML(sellerCode)}</strong><small>Use this code to identify and share this seller's public storefront.</small>
-      <div id="sellerQr" class="seller-qr"><span class="sub">${canMakeSellerCode ? "Tap below to generate seller QR" : "Seller QR is available after online account setup"}</span></div>
+      <div id="sellerQr" class="seller-qr"><span class="sub">${canMakeSellerCode ? "Tap below to generate seller QR" : "Seller QR is available after seller account setup"}</span></div>
       <div class="seller-code-actions">${canMakeSellerCode ? `<button type="button" id="makeSellerQr">Generate QR code</button><button type="button" id="copySellerCode">Copy seller code</button><a href="${escapeHTML(sellerUrl)}" target="_blank" rel="noopener">Open storefront</a>` : '<span>Demo listing — no permanent seller identity yet</span>'}</div></section>
       ${item.meetingLocation ? `<div class="listing-location"><b>📍 Meeting point</b><p>${escapeHTML(item.meetingLocation)}</p>${item.meetingLat && item.meetingLng ? `<a class="directions-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.meetingLat+","+item.meetingLng)}">Get directions with Google Maps ↗</a><div id="detailMap" class="detail-map"></div>` : ""}</div>` : ""}
       <section class="seller-ratings"><b>Seller ratings & reviews</b><div id="sellerRatingSummary">Loading seller feedback…</div><div id="sellerRatingForm"></div></section>
@@ -243,6 +244,7 @@
       const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(config);
       auth = firebase.auth();
       db = firebase.database();
+      storage = firebase.storage();
       auth.onAuthStateChanged(async (currentUser) => {
         user = currentUser;
         if(!currentUser){try{await auth.signInAnonymously()}catch(error){console.warn("Anonymous browsing identity unavailable",error)}}
