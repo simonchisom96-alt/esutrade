@@ -29,6 +29,72 @@
         ".write": "auth != null && auth.uid === $uid"
       }
     },
+    "publicProfiles": {
+      "$uid": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "chatPresence": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "chatRooms": {
+      "$roomId": {
+        ".read": "auth != null && data.child('members').child(auth.uid).val() === true",
+        ".write": "auth != null && !data.exists() && newData.child('ownerUid').val() === auth.uid && newData.child('members').child(auth.uid).val() === true",
+        "title": {
+          ".write": "auth != null && data.parent().child('members').child(auth.uid).val() === true && (data.parent().child('ownerUid').val() === auth.uid || data.parent().child('admins').child(auth.uid).val() === true)"
+        },
+        "locked": {
+          ".write": "auth != null && data.parent().child('members').child(auth.uid).val() === true && (data.parent().child('ownerUid').val() === auth.uid || data.parent().child('admins').child(auth.uid).val() === true)"
+        },
+        "admins": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && data.parent().parent().child('ownerUid').val() === auth.uid"
+          }
+        },
+        "members": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || data.parent().parent().child('ownerUid').val() === auth.uid || data.parent().parent().child('admins').child(auth.uid).val() === true)"
+          }
+        },
+        "messages": {
+          "$messageId": {
+            ".write": "auth != null && data.parent().parent().child('members').child(auth.uid).val() === true && ((!data.exists() && newData.child('ownerUid').val() === auth.uid && (!data.parent().parent().child('locked').val() || data.parent().parent().child('admins').child(auth.uid).val() === true || data.parent().parent().child('ownerUid').val() === auth.uid)) || (data.exists() && (data.child('ownerUid').val() === auth.uid || data.parent().parent().child('admins').child(auth.uid).val() === true || data.parent().parent().child('ownerUid').val() === auth.uid)))",
+            "reactions": {
+              "$uid": {
+                ".write": "auth != null && auth.uid === $uid && data.parent().parent().parent().child('members').child(auth.uid).val() === true"
+              }
+            },
+            "pinned": {
+              ".write": "auth != null && data.parent().parent().child('members').child(auth.uid).val() === true && (data.parent().parent().child('ownerUid').val() === auth.uid || data.parent().parent().child('admins').child(auth.uid).val() === true)"
+            }
+          }
+        },
+        "typing": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && data.parent().parent().child('members').child(auth.uid).val() === true"
+          }
+        }
+      }
+    },
+    "communityNotifications": {
+      "$id": {
+        ".read": true,
+        ".write": "auth != null && auth.token.admin === true && !data.exists() && newData.child('ownerUid').val() === auth.uid"
+      }
+    },
+    "communityNotificationVotes": {
+      "$id": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
     "ecosystem": {
       "posts": {
         ".read": true,
