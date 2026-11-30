@@ -128,6 +128,7 @@
       }
       if (db && user) {
         try {
+          item.imageURLs = await uploadMediaFiles(data.getAll("images"), "marketplace/listing-images", 5);
           await db.ref("marketplace/listings").push(item);
           toast("Your listing has been published.");
         } catch (error) {
@@ -136,6 +137,7 @@
           return;
         }
       } else {
+        if (data.getAll("images").some(file => file && file.size)) { toast("Sign in and configure Firebase Storage to publish listing photos."); return; }
         item.id = "local-" + Date.now();
         listings.unshift(item);
         const localItems = listings.filter((entry) => String(entry.id).startsWith("local-"));
