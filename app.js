@@ -144,29 +144,6 @@
       render();
     });
   }
-  function accountModal() {
-    if (user) {
-      openModal(`<span class="eyebrow green">YOUR ACCOUNT</span><h2>Welcome, ${escapeHTML(user.displayName || "student")}</h2><p class="sub">Signed in as ${escapeHTML(user.email || "")}.</p><button class="primary-btn" id="signOutBtn">Sign out</button>`);
-      $("#signOutBtn").onclick = () => auth.signOut().then(() => { closeModal(); toast("Signed out."); });
-      return;
-    }
-    if (!auth) {
-      openModal('<span class="eyebrow green">ACCOUNT SETUP</span><h2>Join the ESUT community</h2><p class="sub">Firebase sign-in is prepared, but the Firebase Web App configuration still needs to be added by the project owner.</p><div class="form-note">The supplied Realtime Database URL is already included. Add the Web App configuration in firebase-config.js and enable an authentication provider in Firebase Console to activate accounts and cross-device sync.</div><button class="primary-btn" id="accountClose">Got it</button>');
-      $("#accountClose").onclick = closeModal;
-      return;
-    }
-    openModal('<span class="eyebrow green">WELCOME TO ESUTRADE</span><h2>Sign in to continue</h2><p class="sub">Use your Google account to create your marketplace profile.</p><button class="primary-btn" id="googleSignIn">Continue with Google</button>');
-    $("#googleSignIn").onclick = async () => {
-      try {
-        await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
-        closeModal();
-        toast("Welcome to ESUTRADE.");
-      } catch (error) {
-        console.error(error);
-        toast("Sign-in could not be completed.");
-      }
-    };
-  }
   function showDetails(id) {
     const item = listings.find((entry) => entry.id === id);
     if (!item) return;
