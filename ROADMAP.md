@@ -77,3 +77,14 @@ The source of truth is the uploaded **ESUT Campus Super-App — Full Development
 - **Preview:** local-only interactions in this browser.
 - **Planned:** mapped in the blueprint but not implemented.
 - **Gated:** deliberately disabled until external technical, legal, campus or safety requirements are satisfied.
+
+## Marketplace iteration (current)
+- [x] Remove seeded/fabricated marketplace products; show only actual database listings.
+- [x] Remove visible sign-in prompts from marketplace home; use anonymous Firebase identity when configured.
+- [x] Require a seller meetup/pickup location for new listings.
+- [x] Add Leaflet/OpenStreetMap location picker, place search, tap-to-pin and opt-in GPS.
+- [x] Add buyer map preview and Google Maps directions handoff.
+- [x] Add one-rating-per-Firebase-identity seller feedback and public rating aggregate.
+- [x] Add animated card entrance, image hover, modal transitions and button effects with reduced-motion support.
+- [ ] Add verified-purchase reviews tied to completed orders once an order-confirmation flow exists.
+- [ ] Activate Firebase config, anonymous auth, database rules and Storage rules, then test across separate devices.
