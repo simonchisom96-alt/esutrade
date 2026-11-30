@@ -1,0 +1,33 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "marketplace": {
+      "listings": {
+        ".read": true,
+        "$listingId": {
+          ".write": "auth != null && ((!data.exists() && newData.child('sellerUid').val() === auth.uid) || (data.exists() && data.child('sellerUid').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['title','description','price','category','sellerName','sellerUid','createdAt','status']) && newData.child('title').isString() && newData.child('title').val().length <= 70 && newData.child('description').isString() && newData.child('description').val().length <= 500 && newData.child('price').isNumber() && newData.child('price').val() >= 0 && newData.child('sellerUid').val() === auth.uid"
+        }
+      },
+      "businesses": {
+        ".read": true,
+        "$businessId": {
+          ".write": "auth != null && ((!data.exists() && newData.child('ownerUid').val() === auth.uid) || (data.exists() && data.child('ownerUid').val() === auth.uid))"
+        }
+      },
+      "reports": {
+        ".read": false,
+        "$reportId": {
+          ".write": "auth != null && !data.exists() && newData.child('reporterUid').val() === auth.uid"
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}
