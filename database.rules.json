@@ -7,7 +7,7 @@
         ".read": true,
         "$listingId": {
           ".write": "auth != null && ((!data.exists() && newData.child('sellerUid').val() === auth.uid) || (data.exists() && data.child('sellerUid').val() === auth.uid))",
-          ".validate": "newData.hasChildren(['title','description','price','category','sellerName','sellerUid','createdAt','status']) && newData.child('title').isString() && newData.child('title').val().length <= 70 && newData.child('description').isString() && newData.child('description').val().length <= 500 && newData.child('price').isNumber() && newData.child('price').val() >= 0 && newData.child('sellerUid').val() === auth.uid"
+          ".validate": "newData.hasChildren(['title','description','price','category','sellerName','sellerUid','createdAt','status','meetingLocation']) && newData.child('title').isString() && newData.child('title').val().length <= 70 && newData.child('description').isString() && newData.child('description').val().length <= 500 && newData.child('price').isNumber() && newData.child('price').val() >= 0 && newData.child('sellerUid').val() === auth.uid && newData.child('meetingLocation').isString() && newData.child('meetingLocation').val().length <= 140"
         }
       },
       "businesses": {
@@ -20,6 +20,15 @@
         ".read": false,
         "$reportId": {
           ".write": "auth != null && !data.exists() && newData.child('reporterUid').val() === auth.uid"
+        }
+      },
+      "sellerRatings": {
+        ".read": true,
+        "$sellerUid": {
+          "$reviewerUid": {
+            ".write": "auth != null && auth.uid === $reviewerUid && $reviewerUid !== $sellerUid && !data.exists() && newData.child('reviewerUid').val() === auth.uid",
+            ".validate": "newData.hasChildren(['stars','reviewerUid','createdAt']) && newData.child('stars').isNumber() && newData.child('stars').val() >= 1 && newData.child('stars').val() <= 5"
+          }
         }
       }
     },
