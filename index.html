@@ -7,13 +7,13 @@
   <link rel="manifest" href="manifest.json"><link rel="icon" href="assets/esut-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div id="esutradeBoot" class="esutrade-boot" aria-label="Loading ESUTRADE"><div class="boot-inner"><img src="assets/esut-mark.svg" alt=""><strong>ESUTRADE</strong><span>YOUR CAMPUS. YOUR ECONOMY.</span><i class="boot-spinner"></i></div></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="ESUTRADE home"><img src="assets/esut-mark.svg" alt="ESUT crest"><span><b>ESU<span>TRADE</span></b><small>THE ESUT MARKETPLACE</small></span></a>
-    <div class="top-actions"><button class="icon-btn" id="savedBtn" aria-label="Saved listings">♡ <span class="desktop-only">Saved</span></button><button class="profile-btn" id="accountBtn">Sign in</button></div>
+    <div class="top-actions"><button class="icon-btn" id="savedBtn" aria-label="Saved listings">♡ <span class="desktop-only">Saved</span></button><a class="profile-btn ecosystem-link" href="ecosystem.html">Explore</a></div>
   </header>
   <main>
     <section class="hero">
@@ -43,9 +43,9 @@
     <section class="features"><div><span>01</span><b>Student-first</b><p>A marketplace designed around campus life.</p></div><div><span>02</span><b>Easy discovery</b><p>Search and filter products, services and vendors.</p></div><div><span>03</span><b>Direct connection</b><p>Contact sellers and ask questions before buying.</p></div></section>
   </main>
   <footer><a class="brand footer-brand" href="#"><img src="assets/esut-mark.svg" alt=""><span><b>ESU<span>TRADE</span></b><small>THE ESUT MARKETPLACE</small></span></a><p>Built for the ESUT community. Independent student platform — not an official university service.</p><small>© <span id="year"></span> ESUTRADE<br><b class="powered-by">powered by simon says.ai</b></small></footer>
-  <nav class="mobile-nav"><a class="selected" href="#"><span>⌂</span>Home</a><a href="#market"><span>⌕</span>Explore</a><button id="mobileSell"><span>＋</span>Sell</button><button id="mobileSaved"><span>♡</span>Saved</button><button id="mobileAccount"><span>◉</span>Account</button></nav>
+  <nav class="mobile-nav"><a class="selected" href="#"><span>⌂</span>Home</a><a href="#market"><span>⌕</span>Explore</a><button id="mobileSell"><span>＋</span>Sell</button><button id="mobileSaved"><span>♡</span>Saved</button><a href="ecosystem.html"><span>✦</span>More</a></nav>
   <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></section></div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="firebase-config.js"></script><script src="app.js"></script>
 </body></html>
