@@ -8,7 +8,10 @@ The source of truth is the uploaded **ESUT Campus Super-App — Full Development
 - [x] Local-preview campus feed, status updates, group creation, group-buy requests, barter/skill exchange and gig notices.
 - [x] 24-hour expiry metadata in the local status preview.
 - [x] “powered by simon says.ai” on both current pages.
-- [x] PWA service worker precaches the ecosystem hub.
+- [x] PWA service worker precaches the ecosystem hub and seller storefront.
+- [x] ESI-style branded launch overlay on marketplace and ecosystem pages.
+- [x] Disable text selection globally while preserving text entry in form controls.
+- [x] Seller identity code, QR generator and public seller storefront route (cloud seller data still requires Firebase setup).
 
 ## Blueprint modules and delivery order
 
