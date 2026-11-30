@@ -129,6 +129,14 @@
           ".write": "auth != null && !data.exists() && newData.child('ownerUid').val() === auth.uid"
         }
       }
+    },
+    "userChats": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$roomId": {
+          ".write": "auth != null && (auth.uid === $uid || root.child('chatRooms').child($roomId).child('ownerUid').val() === auth.uid || root.child('chatRooms').child($roomId).child('admins').child(auth.uid).val() === true)"
+        }
+      }
     }
   }
 }
