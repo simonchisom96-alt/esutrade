@@ -4,15 +4,15 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#087a43"><meta name="description" content="ESUTRADE — the campus marketplace for ESUT students to buy, sell and advertise their businesses.">
   <title>ESUTRADE — ESUT Campus Marketplace</title>
-  <link rel="manifest" href="manifest.json"><link rel="icon" href="assets/esut-mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json"><link rel="icon" href="assets/esutrade-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="esutradeBoot" class="esutrade-boot" aria-label="Loading ESUTRADE"><div class="boot-inner"><img src="assets/esut-mark.svg" alt=""><strong>ESUTRADE</strong><span>YOUR CAMPUS. YOUR ECONOMY.</span><i class="boot-spinner"></i></div></div>
+  <div id="esutradeBoot" class="esutrade-boot" aria-label="Loading ESUTRADE"><div class="boot-inner"><img src="assets/esutrade-mark.svg" alt=""><strong>ESUTRADE</strong><span>YOUR CAMPUS. YOUR ECONOMY.</span><i class="boot-spinner"></i></div></div>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="ESUTRADE home"><img src="assets/esut-mark.svg" alt="ESUT crest"><span><b>ESU<span>TRADE</span></b><small>THE ESUT MARKETPLACE</small></span></a>
+    <a class="brand" href="#" aria-label="ESUTRADE home"><img src="assets/esutrade-mark.svg" alt="ESUT crest"><span><b>ESU<span>TRADE</span></b><small>THE ESUT MARKETPLACE</small></span></a>
     <div class="top-actions"><button class="icon-btn" id="savedBtn" aria-label="Saved listings">♡ <span class="desktop-only">Saved</span></button><a class="profile-btn ecosystem-link" href="ecosystem.html">Explore</a></div>
   </header>
   <main>
@@ -42,7 +42,7 @@
     <section class="business-banner"><div><span class="eyebrow light">HAVE A SIDE HUSTLE?</span><h2>Let the whole campus<br>know your business.</h2><p>Create a business profile, showcase what you offer and get discovered by fellow students.</p><button class="white-btn" id="businessBtn">Advertise my business <b>→</b></button></div><div class="banner-symbol">ESU<span>+</span></div></section>
     <section class="features"><div><span>01</span><b>Student-first</b><p>A marketplace designed around campus life.</p></div><div><span>02</span><b>Easy discovery</b><p>Search and filter products, services and vendors.</p></div><div><span>03</span><b>Direct connection</b><p>Contact sellers and ask questions before buying.</p></div></section>
   </main>
-  <footer><a class="brand footer-brand" href="#"><img src="assets/esut-mark.svg" alt=""><span><b>ESU<span>TRADE</span></b><small>THE ESUT MARKETPLACE</small></span></a><p>Built for the ESUT community. Independent student platform — not an official university service.</p><small>© <span id="year"></span> ESUTRADE<br><b class="powered-by">powered by simon says.ai</b></small></footer>
+  <footer><a class="brand footer-brand" href="#"><img src="assets/esutrade-mark.svg" alt=""><span><b>ESU<span>TRADE</span></b><small>THE ESUT MARKETPLACE</small></span></a><p>Built for the ESUT community. Independent student platform — not an official university service.</p><small>© <span id="year"></span> ESUTRADE<br><b class="powered-by">powered by simon says.ai</b></small></footer>
   <nav class="mobile-nav"><a class="selected" href="#"><span>⌂</span>Home</a><a href="#market"><span>⌕</span>Explore</a><button id="mobileSell"><span>＋</span>Sell</button><button id="mobileSaved"><span>♡</span>Saved</button><a href="ecosystem.html"><span>✦</span>More</a></nav>
   <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></section></div>
   <div class="toast" id="toast" role="status"></div>
