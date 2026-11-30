@@ -65,7 +65,7 @@
     grid.innerHTML = results.map((item) => `
       <article class="listing-card">
         <div class="listing-photo">
-          ${item.imageURL ? `<img src="${escapeHTML(item.imageURL)}" alt="${escapeHTML(item.title)}" loading="lazy">` : `<span class="photo-placeholder">${escapeHTML(item.emoji || "🛍️")}</span>`}
+          ${((item.imageURLs && item.imageURLs[0]) || item.imageURL) ? `<img src="${escapeHTML((item.imageURLs && item.imageURLs[0]) || item.imageURL)}" alt="${escapeHTML(item.title)}" loading="lazy">` : `<span class="photo-placeholder">${escapeHTML(item.emoji || "🛍️")}</span>`}
           <span class="listing-badge">${item.business ? "STUDENT BUSINESS" : escapeHTML(item.category || "ITEM")}</span>
           <button class="save-card ${saved.has(item.id) ? "saved" : ""}" data-save="${escapeHTML(item.id)}" aria-label="Save listing">${saved.has(item.id) ? "♥" : "♡"}</button>
         </div>
@@ -175,7 +175,7 @@
     const canMakeSellerCode = !!item.sellerUid && item.sellerUid !== "local-demo";
     const sellerCode = canMakeSellerCode ? "ESU-" + String(item.sellerUid).slice(-8).toUpperCase() : "LOCAL-PREVIEW";
     const sellerUrl = canMakeSellerCode ? new URL("seller.html?uid=" + encodeURIComponent(item.sellerUid), location.href).toString() : "";
-    openModal(`<span class="eyebrow green">${escapeHTML(item.category || "LISTING")}</span><h2>${escapeHTML(item.title)}</h2><p class="sub">${escapeHTML(item.description)}</p><div class="form-note"><b>${formatPrice(item.price)}</b><br>Posted by ${escapeHTML(item.sellerName || "ESUT seller")}${item.business ? " · Student business" : ""}</div>
+    openModal(`<span class="eyebrow green">${escapeHTML(item.category || "LISTING")}</span><h2>${escapeHTML(item.title)}</h2><p class="sub">${escapeHTML(item.description)}</p><div class="form-note"><b>${formatPrice(item.price)}</b><br>Posted by ${escapeHTML(item.sellerName || "ESUT seller")}${item.business ? " · Student business" : ""}</div>${(item.imageURLs||[]).length?`<div class="listing-gallery">${item.imageURLs.slice(0,5).map(url=>`<img src="${escapeHTML(url)}" alt="${escapeHTML(item.title)}">`).join("")}</div>`:""}
       <section class="seller-code-panel"><strong>ESUTRADE SELLER CODE</strong><strong>${escapeHTML(sellerCode)}</strong><small>Use this code to identify and share this seller's public storefront.</small>
       <div id="sellerQr" class="seller-qr"><span class="sub">${canMakeSellerCode ? "Tap below to generate seller QR" : "Seller QR is available after online account setup"}</span></div>
       <div class="seller-code-actions">${canMakeSellerCode ? `<button type="button" id="makeSellerQr">Generate QR code</button><button type="button" id="copySellerCode">Copy seller code</button><a href="${escapeHTML(sellerUrl)}" target="_blank" rel="noopener">Open storefront</a>` : '<span>Demo listing — no permanent seller identity yet</span>'}</div></section>
