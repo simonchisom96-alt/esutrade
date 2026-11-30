@@ -11,6 +11,12 @@ ESUTRADE is being developed as a campus-first student marketplace and community 
 - PWA shell caching includes the ecosystem hub.
 - Temporary ESUT-inspired SVG mark (not the official ESUT crest).
 
+## UX and seller identity additions
+- Branded dark-green launch screen inspired by the supplied ESUTRADE ZIP, shown on marketplace and ecosystem pages.
+- Text selection disabled across app surfaces, while inputs, textareas and select controls remain selectable/editable.
+- Seller code derived from the authenticated seller UID, QR code generation and a public storefront page listing that seller's active items.
+- The seller code is a public profile identifier, not an authentication credential or proof of university verification.
+
 ## Blueprint coverage
 The 25-page blueprint covers: PWA and student ID/verification; direct chat, groups, communities, channels, status, calls; safety/welfare; wallet, bills, escrow and thrift; CGPA, course archive, portal sync and lecturer feedback; gigs, internships, buy/sell and print-on-demand; events, elections, lost-and-found, housing and roommate matching; ride pooling; AI campus assistant; notifications, offline/data saver, accessibility, privacy/consent and rewards.
 
@@ -27,6 +33,8 @@ The starter security rules in `database.rules.json` are prepared but have not be
 ## Important launch boundaries
 - This is an independent student project, not an official ESUT service.
 - The current social/community interactions save locally in the browser only.
+- The uploaded `esutrade.zip` was reviewed as a feature reference: its branded launch overlay, global no-select behavior, shop profile pattern, unique seller identity and QR-based seller sharing inspired the current additions.
+- Added a public seller storefront route (`seller.html?uid=...`) and QR/share controls on listing details. These require a Firebase-authenticated seller listing to resolve across devices.
 - Wallet, payments, escrow, lending/thrift, medical/SOS and transport coordination are not live. They require appropriate provider, legal, privacy, campus-partner and safety reviews before launch.
 - No real money is collected or held by this preview.
 - Replace the temporary mark with an approved official ESUT logo asset before public launch.
