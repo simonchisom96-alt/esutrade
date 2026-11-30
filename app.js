@@ -64,7 +64,7 @@
           <h3>${escapeHTML(item.title)}</h3>
           <p class="listing-desc">${escapeHTML(item.description)}</p>
           <div class="listing-bottom"><strong class="price">${formatPrice(item.price)}</strong><button class="contact-btn" data-details="${escapeHTML(item.id)}">View details</button></div>
-          <div class="seller"><span class="seller-dot">${escapeHTML((item.sellerName || "E").charAt(0).toUpperCase())}</span>${escapeHTML(item.sellerName || "ESUT seller")}</div>
+          <div class="seller"><span class="seller-dot">${escapeHTML((item.sellerName || "E").charAt(0).toUpperCase())}</span>${escapeHTML(item.sellerName || "ESUT seller")}</div>${item.meetingLocation ? `<div class="listing-meetup">📍 ${escapeHTML(item.meetingLocation)}</div>` : ""}
         </div>
       </article>`).join("");
     $("#emptyState").classList.toggle("hidden", results.length !== 0);
@@ -155,7 +155,7 @@
       <div id="sellerQr" class="seller-qr"><span class="sub">${canMakeSellerCode ? "Tap below to generate seller QR" : "Seller QR is available after seller account setup"}</span></div>
       <div class="seller-code-actions">${canMakeSellerCode ? `<button type="button" id="makeSellerQr">Generate QR code</button><button type="button" id="copySellerCode">Copy seller code</button><a href="${escapeHTML(sellerUrl)}" target="_blank" rel="noopener">Open storefront</a>` : '<span>Demo listing — no permanent seller identity yet</span>'}</div></section>
       ${item.meetingLocation ? `<div class="listing-location"><b>📍 Meeting point</b><p>${escapeHTML(item.meetingLocation)}</p>${item.meetingLat && item.meetingLng ? `<a class="directions-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.meetingLat+","+item.meetingLng)}">Get directions with Google Maps ↗</a><div id="detailMap" class="detail-map"></div>` : ""}</div>` : ""}
-      <section class="seller-ratings"><b>Seller ratings & reviews</b><div id="sellerRatingSummary">Loading seller feedback…</div><div id="sellerRatingForm"></div></section>
+      <section class="seller-ratings"><b>Seller ratings & reviews</b><small class="upload-hint">Community feedback; not yet verified against completed orders. One rating per Firebase identity.</small><div id="sellerRatingSummary">Loading seller feedback…</div><div id="sellerRatingForm"></div></section>
       <p class="sub">Ask questions and inspect an item before agreeing to buy. Meet in a busy public place.</p><button class="primary-btn" id="detailClose">Close details</button>`);
     $("#detailClose").onclick = closeModal;
     loadSellerRatings(item);
