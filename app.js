@@ -15,7 +15,7 @@
     const selected = Array.from(files || []);
     if (!selected.length) return [];
     if (selected.length > maxCount) throw new Error(`Choose no more than ${maxCount} files.`);
-    if (!storage || !user) throw new Error("Marketplace publishing is not connected yet. Configure Firebase and enable anonymous sign-in.");
+    if (!storage || !user) throw new Error("Cloud photo uploads are not connected yet. Text listings can still be saved locally.");
     const urls = [];
     for (const file of selected) {
       if (!/^image\//.test(file.type)) throw new Error("Please choose image files only.");
@@ -140,8 +140,14 @@
           return;
         }
       } else {
-        toast("Online publishing is not activated yet. Firebase configuration and anonymous sign-in must be enabled. Your listing has not been posted.");
-        return;
+        item.sellerUid = "local-demo";
+        item.localOnly = true;
+        item.imageURLs = [];
+        listings.unshift({...item,id:"local-"+Date.now()});
+        const localItems = JSON.parse(localStorage.getItem("esutrade_local_listings") || "[]");
+        localItems.push(item); localStorage.setItem("esutrade_local_listings",JSON.stringify(localItems));
+        toast("Saved on this device. Public posting activates when the Firebase project is connected.");
+        closeModal(); render(); return;
       }
       closeModal();
       render();
@@ -157,7 +163,7 @@
       <section class="seller-code-panel"><strong>ESUTRADE SELLER CODE</strong><strong>${escapeHTML(sellerCode)}</strong><small>Use this code to identify and share this seller's public storefront.</small>
       <div id="sellerQr" class="seller-qr"><span class="sub">${canMakeSellerCode ? "Tap below to generate seller QR" : "Seller QR is available after seller account setup"}</span></div>
       <div class="seller-code-actions">${canMakeSellerCode ? `<button type="button" id="makeSellerQr">Generate QR code</button><button type="button" id="copySellerCode">Copy seller code</button><a href="${escapeHTML(sellerUrl)}" target="_blank" rel="noopener">Open storefront</a>` : '<span>Demo listing — no permanent seller identity yet</span>'}</div></section>
-      ${item.meetingLocation ? `<div class="listing-location"><b>📍 Meeting point</b><p>${escapeHTML(item.meetingLocation)}</p>${item.meetingLat && item.meetingLng ? `<a class="directions-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.meetingLat+","+item.meetingLng)}">Get directions with Google Maps ↗</a><div id="detailMap" class="detail-map"></div>` : ""}</div>` : ""}
+      ${item.meetingLocation ? `<div class="listing-location"><b>📍 Meeting point</b><p>${escapeHTML(item.meetingLocation)}</p>${item.meetingLat && item.meetingLng ? `<a class="directions-btn" target="_blank" rel="noopener" href="campus-map.html?to=${encodeURIComponent(item.meetingLat+","+item.meetingLng)}&label=${encodeURIComponent(item.meetingLocation||item.title)}">Open ESUT campus walking map ↗</a><div id="detailMap" class="detail-map"></div>` : ""}</div>` : ""}
       <section class="seller-ratings"><b>Seller ratings & reviews</b><small class="upload-hint">Community feedback; not yet verified against completed orders. One rating per Firebase identity.</small><div id="sellerRatingSummary">Loading seller feedback…</div><div id="sellerRatingForm"></div></section>
       <p class="sub">Ask questions and inspect an item before agreeing to buy. Meet in a busy public place.</p><button class="primary-btn" id="detailClose">Close details</button>`);
     $("#detailClose").onclick = closeModal;
@@ -241,7 +247,7 @@
     }
   }
 
-  if(!firebaseConfigured) $("#marketStatus").textContent = "Browse freely. Live listings and publishing will appear after the Firebase Web App configuration is activated.";
+  if(!firebaseConfigured) { listings = JSON.parse(localStorage.getItem("esutrade_local_listings") || "[]").map((item,i)=>({...item,id:"local-"+i})); $("#marketStatus").textContent = "Open access · browse freely and post locally. Public cross-device listings activate when Firebase configuration is connected."; }
   render();
   const launchScreen = $("#esutradeBoot");
   if (launchScreen) setTimeout(() => launchScreen.classList.add("is-hidden"), 1300);
