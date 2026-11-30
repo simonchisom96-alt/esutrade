@@ -7,7 +7,7 @@
         ".read": true,
         "$listingId": {
           ".write": "auth != null && ((!data.exists() && newData.child('sellerUid').val() === auth.uid) || (data.exists() && data.child('sellerUid').val() === auth.uid))",
-          ".validate": "newData.hasChildren(['title','description','price','category','sellerName','sellerUid','createdAt','status','meetingLocation']) && newData.child('title').isString() && newData.child('title').val().length <= 70 && newData.child('description').isString() && newData.child('description').val().length <= 500 && newData.child('price').isNumber() && newData.child('price').val() >= 0 && newData.child('sellerUid').val() === auth.uid && newData.child('meetingLocation').isString() && newData.child('meetingLocation').val().length <= 140"
+          ".validate": "newData.hasChildren(['title','description','price','category','sellerName','sellerUid','createdAt','status','meetingLocation','meetingLat','meetingLng']) && newData.child('title').isString() && newData.child('title').val().length <= 70 && newData.child('description').isString() && newData.child('description').val().length <= 500 && newData.child('price').isNumber() && newData.child('price').val() >= 0 && newData.child('sellerUid').val() === auth.uid && newData.child('meetingLocation').isString() && newData.child('meetingLocation').val().length <= 140 && newData.child('meetingLat').isNumber() && newData.child('meetingLat').val() >= -90 && newData.child('meetingLat').val() <= 90 && newData.child('meetingLng').isNumber() && newData.child('meetingLng').val() >= -180 && newData.child('meetingLng').val() <= 180"
         }
       },
       "businesses": {
