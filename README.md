@@ -48,3 +48,24 @@ The starter security rules in `database.rules.json` are prepared but have not be
 5. Add academic, events, lost-and-found, housing and curated opportunities.
 6. Add regulated/high-risk modules only after proper operational and compliance review.
 7. Finish voice/video calling and campus assistant once the shared foundation is stable.
+
+## Media uploads and deployment
+
+- Marketplace listings accept up to five product photos (5 MB maximum per image).
+- Group, community and channel profiles accept one icon image (strictly under 3 MB).
+- Status updates accept up to five images/videos total, each strictly under 3 MB; status expires after 24 hours.
+- Actual uploads use Firebase Storage; Realtime Database stores the media URLs and post metadata.
+- Set the Firebase Web App config including the real `storageBucket` in `firebase-config.js`, enable Google sign-in, and deploy both `database.rules.json` and `storage.rules` before testing cloud uploads.
+- Text-only demo content may be stored locally, but media uploads require an authenticated account and configured Firebase Storage.
+
+### Cloudflare Pages settings (repository root)
+
+- Framework preset: **None**
+- Root directory: **/** (repository root)
+- Build command: leave blank (no build step is required for this static HTML/CSS/JS project). If the dashboard requires a command, use `exit 0`.
+- Build output directory: `.`
+- Build watch paths: default.
+- Git deployment: push to the connected production branch; Pages builds and publishes automatically.
+- There is no separate Pages deploy command for Git-connected builds. For a manual CLI deployment, run `npx wrangler pages deploy . --project-name esutrade` from the repository root after authenticating Wrangler and creating the Pages project.
+
+Do not set `npm run build`: this repository has no package.json or framework build script.
