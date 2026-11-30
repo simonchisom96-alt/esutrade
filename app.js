@@ -178,9 +178,9 @@
   }
   async function loadSellerRatings(item){const box=$("#sellerRatingSummary"),form=$("#sellerRatingForm");if(!box||!form)return;if(!db||!item.sellerUid){box.textContent="No verified seller feedback yet.";return}try{const snap=await db.ref("marketplace/sellerRatings/"+item.sellerUid).once("value");const rows=Object.entries(snap.val()||{}).map(([uid,r])=>({uid,...r}));const avg=rows.length?rows.reduce((a,r)=>a+Number(r.stars||0),0)/rows.length:0;box.innerHTML=rows.length?`<strong>${avg.toFixed(1)} / 5 ★</strong> · ${rows.length} rating(s)`:"No ratings yet — be the first to leave feedback.";if(user&&user.uid!==item.sellerUid){const own=rows.find(r=>r.uid===user.uid);form.innerHTML=own?`<p class="upload-hint">You rated this seller ${own.stars}/5. ${escapeHTML(own.comment||"")}</p>`:`<form id="sellerReviewForm"><label class="form-field"><span>Your rating</span><select name="stars" required><option value="">Choose stars</option><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Very good</option><option value="3">★★★ Okay</option><option value="2">★★ Poor</option><option value="1">★ Very poor</option></select></label><label class="form-field"><span>Review (optional)</span><textarea name="comment" maxlength="300" placeholder="Describe your experience"></textarea></label><button class="primary-btn" type="submit">Submit seller rating</button></form>`;$("#sellerReviewForm")?.addEventListener("submit",async e=>{e.preventDefault();const d=new FormData(e.currentTarget);try{await db.ref("marketplace/sellerRatings/"+item.sellerUid+"/"+user.uid).set({stars:Number(d.get("stars")),comment:String(d.get("comment")||"").trim(),createdAt:Date.now(),reviewerUid:user.uid});toast("Your seller rating was submitted.");loadSellerRatings(item)}catch(err){toast("Could not submit rating. Check database rules.")}})}else form.textContent="Sign in is hidden for now; ratings become available when a student identity is connected."}catch(e){box.textContent="Seller ratings are temporarily unavailable."}}
   function showSaved() {
-    const items = listings.filter((item) => saved.has(item.id));
-    const body = items.length ? items.map((item) => escapeHTML(item.title) + " — " + formatPrice(item.price)).join("<br>") : "You have not saved any listings yet.";
-    openModal(`<span class="eyebrow green">YOUR SHORTLIST</span><h2>Saved listings</h2><p class="sub">${body}</p><button class="primary-btn" id="savedClose">Continue exploring</button>`);
+    const items = listings.filter(item => saved.has(item.id));
+    const body = items.length ? items.map(item => `<article class="saved-row"><b>${escapeHTML(item.title)}</b><strong>${formatPrice(item.price)}</strong><button class="contact-btn" data-details="${escapeHTML(item.id)}">View</button><button class="save-card saved" data-save="${escapeHTML(item.id)}">Remove ♥</button></article>`).join("") : '<div class="empty-state"><h3>No saved listings yet</h3><p>Tap the heart on any real listing to keep it here.</p></div>';
+    openModal(`<span class="eyebrow green">YOUR SHORTLIST</span><h2>Saved listings</h2><div class="saved-list">${body}</div><button class="primary-btn" id="savedClose">Continue exploring</button>`);
     $("#savedClose").onclick = closeModal;
   }
 
@@ -189,7 +189,7 @@
     if (saveButton) {
       const id = saveButton.dataset.save;
       saved.has(id) ? saved.delete(id) : saved.add(id);
-      localStorage.setItem("esutrade_saved", JSON.stringify([...saved]));
+      saveSaved();
       render();
       return;
     }
