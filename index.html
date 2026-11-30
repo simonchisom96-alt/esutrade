@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#087a43"><meta name="description" content="ESUTRADE — the campus marketplace for ESUT students to buy, sell and advertise their businesses.">
+  <title>ESUTRADE — ESUT Campus Marketplace</title>
+  <link rel="manifest" href="manifest.json"><link rel="icon" href="assets/esut-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ESUTRADE home"><img src="assets/esut-mark.svg" alt="ESUT crest"><span><b>ESU<span>TRADE</span></b><small>THE ESUT MARKETPLACE</small></span></a>
+    <div class="top-actions"><button class="icon-btn" id="savedBtn" aria-label="Saved listings">♡ <span class="desktop-only">Saved</span></button><button class="profile-btn" id="accountBtn">Sign in</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow"><i></i> MADE FOR THE ESUT COMMUNITY</span><h1>Your campus.<br><em>Your marketplace.</em></h1><p>Find what you need, sell what you have, and put your student business in front of the whole ESUT community.</p>
+      <div class="hero-actions"><button class="primary-btn" id="sellHero">＋ Start selling</button><a class="text-link" href="#market">Explore marketplace <b>→</b></a></div>
+      <div class="trust-row"><span>🛍️ Buy & sell</span><span>✦ Promote a business</span><span>💬 Connect directly</span></div></div>
+      <div class="hero-art"><div class="art-circle"></div><div class="floating-card card-one"><span class="mini-icon">🛍️</span><div><b>Campus finds</b><small>Discover good deals</small></div><strong>↗</strong></div><div class="floating-card card-two"><span class="mini-icon">🏪</span><div><b>Student businesses</b><small>Get noticed on campus</small></div><strong>✦</strong></div><div class="hero-sticker">ESUT<br><b>CONNECT</b></div></div>
+    </section>
+    <section class="quick-cats" aria-label="Marketplace categories">
+      <button class="cat-tile active" data-category="All"><span>✦</span><b>All items</b></button>
+      <button class="cat-tile" data-category="Fashion"><span>👕</span><b>Fashion</b></button>
+      <button class="cat-tile" data-category="Electronics"><span>🎧</span><b>Electronics</b></button>
+      <button class="cat-tile" data-category="Food"><span>🍜</span><b>Food</b></button>
+      <button class="cat-tile" data-category="Services"><span>🧰</span><b>Services</b></button>
+      <button class="cat-tile" data-category="Beauty"><span>✨</span><b>Beauty</b></button>
+      <button class="cat-tile" data-category="Books"><span>📚</span><b>Books</b></button>
+      <button class="cat-tile" data-category="Other"><span>＋</span><b>More</b></button>
+    </section>
+    <section class="market-section" id="market">
+      <div class="section-heading"><div><span class="eyebrow green">THE CAMPUS MARKET</span><h2>Find your next favourite.</h2><p>Discover items and services from the ESUT community.</p></div><button class="outline-btn" id="sellTop">＋ Post a listing</button></div>
+      <div class="filterbar"><label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products, services, businesses..." autocomplete="off"></label><select id="sortSelect" aria-label="Sort listings"><option value="newest">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+      <div class="active-filters"><span id="resultCount">Featured listings</span><button id="clearFilters" class="clear-btn">Clear filters</button></div>
+      <div class="listing-grid" id="listingGrid"><div class="loading-state">Loading the campus market…</div></div>
+      <div class="empty-state hidden" id="emptyState"><div>🔎</div><h3>No listings found</h3><p>Try another search or category. You can also be the first to post it.</p><button class="primary-btn" id="emptySell">Post a listing</button></div>
+    </section>
+    <section class="business-banner"><div><span class="eyebrow light">HAVE A SIDE HUSTLE?</span><h2>Let the whole campus<br>know your business.</h2><p>Create a business profile, showcase what you offer and get discovered by fellow students.</p><button class="white-btn" id="businessBtn">Advertise my business <b>→</b></button></div><div class="banner-symbol">ESU<span>+</span></div></section>
+    <section class="features"><div><span>01</span><b>Student-first</b><p>A marketplace designed around campus life.</p></div><div><span>02</span><b>Easy discovery</b><p>Search and filter products, services and vendors.</p></div><div><span>03</span><b>Direct connection</b><p>Contact sellers and ask questions before buying.</p></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><img src="assets/esut-mark.svg" alt=""><span><b>ESU<span>TRADE</span></b><small>THE ESUT MARKETPLACE</small></span></a><p>Built for the ESUT community. Independent student marketplace — not an official university service.</p><small>© <span id="year"></span> ESUTRADE</small></footer>
+  <nav class="mobile-nav"><a class="selected" href="#"><span>⌂</span>Home</a><a href="#market"><span>⌕</span>Explore</a><button id="mobileSell"><span>＋</span>Sell</button><button id="mobileSaved"><span>♡</span>Saved</button><button id="mobileAccount"><span>◉</span>Account</button></nav>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script><script src="app.js"></script>
+</body></html>
