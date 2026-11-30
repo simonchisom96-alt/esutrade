@@ -28,6 +28,38 @@
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid"
       }
+    },
+    "ecosystem": {
+      "posts": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && !data.exists() && newData.child('ownerUid').val() === auth.uid"
+        }
+      },
+      "groups": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && !data.exists() && newData.child('ownerUid').val() === auth.uid"
+        }
+      },
+      "communities": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && !data.exists() && newData.child('ownerUid').val() === auth.uid"
+        }
+      },
+      "channels": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && !data.exists() && newData.child('ownerUid').val() === auth.uid"
+        }
+      },
+      "statuses": {
+        ".read": "auth != null",
+        "$id": {
+          ".write": "auth != null && !data.exists() && newData.child('ownerUid').val() === auth.uid"
+        }
+      }
     }
   }
 }
