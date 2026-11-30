@@ -27,7 +27,7 @@
       }, err => { console.warn("ESUTRADE read:",err); toast("Could not sync listings. Check Firebase rules."); });
     } catch(e) { console.error(e); cloudReady = false; }
   }
-  function money(v) { return "₦" + Number(v || 0).toLocaleString("en-NG"); }
+  const restrictedListingPattern = /\\b(gun|firearm|ammunition|explosive|knife|machete|pepper spray|taser|cannabis|marijuana|cocaine|heroin|vape|cigarette|alcohol|beer|liquor|betting|sportsbook|casino|gambling)\\b/i;\n  function money(v) { return "₦" + Number(v || 0).toLocaleString("en-NG"); }
   function toast(msg) { const el=$("#toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),2600); }
   function escapeHTML(v="") { return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function render() {
@@ -47,7 +47,7 @@
     $("#listingForm").addEventListener("submit", async e => {
       e.preventDefault(); const f=new FormData(e.currentTarget);
       const item={title:String(f.get("title")).trim(),category:f.get("category"),price:Number(f.get("price")),description:String(f.get("description")).trim(),sellerName:String(f.get("sellerName")).trim(),imageURL:String(f.get("imageURL")||"").trim(),business:f.get("business")==="on",createdAt:Date.now(),status:"available",sellerUid:user?.uid||"local-demo"};
-      if(!item.title||!item.description||!item.sellerName||!Number.isFinite(item.price)||item.price<0){toast("Please check the listing details.");return;}
+      if(!item.title||!item.description||!item.sellerName||!Number.isFinite(item.price)||item.price<0){toast("Please check the listing details.");return;}\n      if(restrictedListingPattern.test(item.title+" "+item.description+" "+item.category)){toast("This type of listing is not permitted on ESUTRADE.");return;}
       if(db && user){try{await db.ref("marketplace/listings").push(item);toast("Your listing is now live.");}catch(err){console.error(err);toast("Could not publish. Check Firebase security rules.");return;}}
       else {item.id="local-"+Date.now();listings.unshift(item);localStorage.setItem("esutrade_local_listings",JSON.stringify(listings.filter(x=>!String(x.id).startsWith("demo"))));toast("Listing saved on this device. Connect Firebase to publish it online.");}
       closeModal();render();
