@@ -42,3 +42,35 @@ input,textarea,select,[contenteditable="true"],.allow-select{-webkit-user-select
 @keyframes esuFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes esuFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.listing-card,.primary-btn,.outline-btn,.contact-btn,.cat-tile,.icon-btn,.profile-btn,.hero-copy>*,.floating-card,.listing-gallery img{animation:none!important;transition:none!important}}
+
+/* Marketplace map, trust and motion polish */
+.ecosystem-link{display:inline-flex;align-items:center;text-decoration:none}
+.market-status{margin:0 0 10px;padding:10px 13px;border-radius:11px;background:linear-gradient(100deg,#eaf7ef,#f7fcf8);color:#287148;font-size:10px;font-weight:700;animation:esuFadeUp .5s ease both}
+.location-picker{border:1px solid #dcebe0;background:#f7fbf8;border-radius:14px;padding:10px;margin:12px 0 16px}
+.location-search{display:grid;grid-template-columns:1fr auto auto;gap:6px;margin-bottom:9px}
+.location-search input{min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:11px}
+.location-search button{border:0;border-radius:9px;background:#e3f3e8;color:#075b35;font-size:10px;font-weight:800;padding:0 11px}
+#sellerMap{height:245px;border-radius:10px;overflow:hidden;z-index:1}
+.location-picker>small{display:block;color:#718078;font-size:9px;line-height:1.5;margin:8px 2px 2px}
+.listing-location{background:#f1f8f3;border:1px solid #dcebe0;padding:13px;border-radius:13px;margin:15px 0}
+.listing-location>b{font-size:12px;color:#075b35}.listing-location p{font-size:11px;color:#51645a;line-height:1.5}
+.directions-btn{display:inline-flex;padding:10px 12px;border-radius:9px;background:#087a43;color:#fff;text-decoration:none;font-size:10px;font-weight:800;transition:transform .2s,box-shadow .2s}
+.directions-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #087a4333}
+.detail-map{height:190px;border-radius:11px;overflow:hidden;margin-top:12px}
+.seller-ratings{border:1px solid var(--line);border-radius:13px;padding:13px;margin:14px 0;background:#fff}
+.seller-ratings>b{font:800 13px "Plus Jakarta Sans";color:#17452d}
+.seller-ratings #sellerRatingSummary{font-size:11px;color:#65766b;margin:9px 0}
+.seller-ratings #sellerRatingSummary strong{font-size:17px;color:#087a43}
+.seller-ratings form{margin-top:10px}
+.listing-card{will-change:transform;transform-origin:center bottom}
+.listing-card:nth-child(3n+1){animation-delay:.04s}.listing-card:nth-child(3n+2){animation-delay:.10s}.listing-card:nth-child(3n){animation-delay:.16s}
+.listing-photo img{transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s}
+.listing-card:hover .listing-photo img{transform:scale(1.07);filter:saturate(1.08)}
+.modal{animation:esuModalIn .3s cubic-bezier(.2,.8,.2,1) both}
+.modal-backdrop{backdrop-filter:blur(7px)}
+.primary-btn{position:relative;overflow:hidden}
+.primary-btn:after{content:"";position:absolute;top:-40%;left:-70%;width:45%;height:180%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);transition:left .65s}
+.primary-btn:hover:after{left:130%}
+@keyframes esuModalIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:620px){.location-search{grid-template-columns:1fr auto}.location-search button:last-child{grid-column:1/-1;padding:10px}.location-search button{min-height:36px}#sellerMap{height:220px}.detail-map{height:170px}}
+@media(prefers-reduced-motion:reduce){.modal,.listing-card,.listing-photo img,.primary-btn:after{animation:none!important;transition:none!important}}
