@@ -249,16 +249,19 @@
         user = currentUser;
         if(!currentUser){try{await auth.signInAnonymously()}catch(error){console.warn("Anonymous browsing identity unavailable",error)}}
       });
+      $("#marketStatus").textContent = "Connecting to the live student marketplace…";
       db.ref("marketplace/listings").on("value", (snapshot) => {
         const value = snapshot.val();
         listings = Object.entries(value || {}).map(([id,item]) => ({id,...item})).filter((item) => item.status !== "removed" && item.status !== "sold");
+        $("#marketStatus").textContent = "Live marketplace · Showing genuine student-submitted listings only.";
         render();
-      }, (error) => { console.warn("ESUTRADE database read failed:", error); toast("Could not sync marketplace listings."); });
+      }, (error) => { console.warn("ESUTRADE database read failed:", error); $("#marketStatus").textContent = "Marketplace connection failed. Please check Firebase database rules."; toast("Could not sync marketplace listings."); });
     } catch (error) {
       console.error("Firebase setup error:", error);
     }
   }
 
+  if(!firebaseConfigured) $("#marketStatus").textContent = "Browse freely. Live listings and publishing will appear after the Firebase Web App configuration is activated.";
   render();
   const launchScreen = $("#esutradeBoot");
   if (launchScreen) setTimeout(() => launchScreen.classList.add("is-hidden"), 1300);
