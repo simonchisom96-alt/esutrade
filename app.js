@@ -29,8 +29,8 @@
   }
   const saved = new Set(JSON.parse(localStorage.getItem("esutrade_saved") || "[]"));
   let savedSyncUid = null;
-  function saveSaved(){localStorage.setItem("esutrade_saved",JSON.stringify([...saved]));if(db&&user&&!user.isAnonymous)db.ref("userSavedListings/"+user.uid).set([...saved]).catch(()=>{});}
-  function syncSaved(uid){if(!db||!uid||user?.isAnonymous)return;db.ref("userSavedListings/"+uid).once("value").then(s=>{(s.val()||[]).forEach(id=>saved.add(id));savedSyncUid=uid;localStorage.setItem("esutrade_saved",JSON.stringify([...saved]));render()}).catch(()=>{});}
+  function saveSaved(){localStorage.setItem("esutrade_saved",JSON.stringify([...saved]));if(db&&user)db.ref("userSavedListings/"+user.uid).set([...saved]).catch(()=>{});}
+  function syncSaved(uid){if(!db||!uid)return;db.ref("userSavedListings/"+uid).once("value").then(s=>{(s.val()||[]).forEach(id=>saved.add(id));savedSyncUid=uid;localStorage.setItem("esutrade_saved",JSON.stringify([...saved]));render()}).catch(()=>{});}
   const config = window.ESUTRADE_FIREBASE_CONFIG || {};
   const firebaseConfigured = !!(window.firebase && config.apiKey && !config.apiKey.startsWith("PASTE_") && config.authDomain && !config.authDomain.startsWith("PASTE_"));
 
@@ -227,7 +227,7 @@
       storage = firebase.storage();
       auth.onAuthStateChanged(async (currentUser) => {
         user = currentUser;
-        if(!currentUser){try{await auth.signInAnonymously()}catch(error){console.warn("Anonymous browsing identity unavailable",error)}}else if(!currentUser.isAnonymous){syncSaved(currentUser.uid)}
+        if(!currentUser){try{await auth.signInAnonymously()}catch(error){console.warn("Anonymous browsing identity unavailable",error)}}else{syncSaved(currentUser.uid)}
       });
       $("#marketStatus").textContent = "Connecting to the live student marketplace…";
       db.ref("marketplace/listings").on("value", (snapshot) => {
