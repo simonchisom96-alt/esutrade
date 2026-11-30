@@ -20,6 +20,23 @@
   let user = null;
   let db = null;
   let auth = null;
+  let storage = null;
+  async function uploadMediaFiles(files, folder, maxCount, maxBytes = 5 * 1024 * 1024) {
+    const selected = Array.from(files || []);
+    if (!selected.length) return [];
+    if (selected.length > maxCount) throw new Error(`Choose no more than ${maxCount} files.`);
+    if (!storage || !user) throw new Error("Sign in and configure Firebase Storage before uploading media.");
+    const urls = [];
+    for (const file of selected) {
+      if (!/^image\//.test(file.type)) throw new Error("Please choose image files only.");
+      if (file.size > maxBytes) throw new Error("Each image must be 5 MB or smaller.");
+      const safeName = file.name.replace(/[^a-z0-9._-]/gi, "_");
+      const ref = storage.ref(`${folder}/${user.uid}/${Date.now()}_${safeName}`);
+      await ref.put(file, {contentType:file.type});
+      urls.push(await ref.getDownloadURL());
+    }
+    return urls;
+  }
   const saved = new Set(JSON.parse(localStorage.getItem("esutrade_saved") || "[]"));
   const config = window.ESUTRADE_FIREBASE_CONFIG || {};
   const firebaseConfigured = !!(window.firebase && config.apiKey && !config.apiKey.startsWith("PASTE_") && config.authDomain && !config.authDomain.startsWith("PASTE_"));
@@ -85,12 +102,12 @@
         </div>
         <label class="form-field"><span>Description *</span><textarea name="description" maxlength="500" required placeholder="Describe the item or service, condition and pickup details..."></textarea></label>
         <label class="form-field"><span>Your display name *</span><input name="sellerName" maxlength="35" required value="${escapeHTML(user?.displayName || "")}" placeholder="Name buyers will see"></label>
-        <label class="form-field"><span>Image URL (optional for now)</span><input name="imageURL" type="url" placeholder="https://..."></label>
+        <label class="form-field"><span>Product photos (up to 5)</span><input name="images" id="listingImages" type="file" accept="image/*" multiple><small class="upload-hint">Add up to 5 clear product photos. Maximum 5 MB per image.</small><div id="listingImagePreview" class="media-preview"></div></label>
         <label class="form-field"><span><input type="checkbox" name="business" style="width:auto;margin-right:7px">This advertises my student business</span></label>
         <div class="form-note">Keep personal contact details private. Meet in a safe, public place when arranging an exchange. ESUTRADE is an independent student marketplace, not an official university service.</div>
         <button class="primary-btn" type="submit">Publish listing</button>
       </form>`);
-    $("#listingForm").addEventListener("submit", async (event) => {
+    $("#listingImages").addEventListener("change", (event) => {\n      const files = Array.from(event.target.files || []);\n      const preview = $("#listingImagePreview");\n      if (files.length > 5) { event.target.value = ""; preview.textContent = "Maximum 5 images."; return; }\n      preview.innerHTML = files.map(file => `<span>${escapeHTML(file.name)}</span>`).join("");\n    });\n    $("#listingForm").addEventListener("submit", async (event) => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
       const item = {
@@ -99,7 +116,7 @@
         price:Number(data.get("price")),
         description:String(data.get("description")).trim(),
         sellerName:String(data.get("sellerName")).trim(),
-        imageURL:String(data.get("imageURL") || "").trim(),
+        imageURLs:[],
         business:data.get("business") === "on",
         createdAt:Date.now(),
         status:"available",
