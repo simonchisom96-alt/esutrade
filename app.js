@@ -162,7 +162,7 @@
       <p class="sub">Ask questions and inspect an item before agreeing to buy. Meet in a busy public place.</p><button class="primary-btn" id="detailClose">Close details</button>`);
     $("#detailClose").onclick = closeModal;
     loadSellerRatings(item);
-    if(item.meetingLat && item.meetingLng && window.L){const map=L.map("detailMap",{scrollWheelZoom:false}).setView([item.meetingLat,item.meetingLng],16);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);L.marker([item.meetingLat,item.meetingLng]).addTo(map);setTimeout(()=>map.invalidateSize(),120);}
+    if(item.meetingLat && item.meetingLng && window.L){const campusBounds=L.latLngBounds([6.298,7.538],[6.314,7.558]);if(campusBounds.contains([item.meetingLat,item.meetingLng])){const map=L.map("detailMap",{scrollWheelZoom:false,maxBounds:campusBounds,maxBoundsViscosity:1,minZoom:15}).setView([item.meetingLat,item.meetingLng],16);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{minZoom:15,maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);L.marker([item.meetingLat,item.meetingLng]).addTo(map)}else $("#detailMap").remove();setTimeout(()=>map.invalidateSize(),120);}
     if (canMakeSellerCode) {
       $("#makeSellerQr").onclick = () => {
         const box = $("#sellerQr");
