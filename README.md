@@ -69,3 +69,13 @@ The starter security rules in `database.rules.json` are prepared but have not be
 - There is no separate Pages deploy command for Git-connected builds. For a manual CLI deployment, run `npx wrangler pages deploy . --project-name esutrade` from the repository root after authenticating Wrangler and creating the Pages project.
 
 Do not set `npm run build`: this repository has no package.json or framework build script.
+
+## QR identity, messaging and community notifications
+
+- `profile.html`: public ESUTRADE profile, QR generation, QR image download/share, camera scanning and public seller/member details. Public profile fields are name, shop/business name and a short bio; email and phone are not exposed.
+- `chat.html`: Firebase-backed direct and group conversations, typing indicator, @ tagging, replies, reactions, copy/delete-own-message, pinned messages, admin presence, group locking and member invitations by ESUTRADE UID.
+- `community.html`: community notification feed with All, Unread, Urgent, Poll, Quiz, Image and Saved filters; search, mark-all-read, manual refresh, browser alert permission and message/image/poll/quiz broadcast composer.
+- Community broadcasts require a Firebase Authentication custom claim `admin: true`, assigned securely by a trusted Firebase Admin SDK environment.
+- Chat lists are indexed privately at `userChats/{uid}`; room reads are restricted to members. Deploy the updated `database.rules.json` and `storage.rules` before testing cloud features.
+
+This is an original ESUTRADE implementation of familiar messaging/community workflows, not WhatsApp software or full feature parity. End-to-end encryption, voice/video calls, multi-device message sync, chat media attachments, message search/export and background push delivery are not yet implemented. Browser notifications work while the community page is open; true background push needs a separate ESUTRADE OneSignal app or equivalent. Admin claim assignment and live production testing remain deployment tasks.
