@@ -3,17 +3,7 @@
   const grid = $("#listingGrid");
   const modal = $("#modalBackdrop");
   const modalContent = $("#modalContent");
-  const demo = [
-    {id:"demo1",title:"Classic campus backpack",description:"Spacious everyday backpack for lectures and daily use.",price:12500,category:"Fashion",sellerName:"Ada N.",emoji:"🎒",createdAt:Date.now()-3600000},
-    {id:"demo2",title:"Wireless earbuds",description:"Compact earbuds for music, calls and study sessions.",price:8500,category:"Electronics",sellerName:"Chuka O.",emoji:"🎧",createdAt:Date.now()-7200000},
-    {id:"demo3",title:"Fresh lunch packs",description:"Homemade meals. Pre-order for convenient campus pickup.",price:2500,category:"Food",sellerName:"Nkem Foods",emoji:"🍱",business:true,createdAt:Date.now()-10800000},
-    {id:"demo4",title:"Graphics & flyer design",description:"Flyers, logos and social media designs for student brands.",price:5000,category:"Services",sellerName:"Pixel Studio",emoji:"🎨",business:true,createdAt:Date.now()-14400000},
-    {id:"demo5",title:"First-year course materials",description:"Neat study materials and recommended texts.",price:4000,category:"Books",sellerName:"Emeka I.",emoji:"📚",createdAt:Date.now()-18000000},
-    {id:"demo6",title:"Beauty bookings",description:"Student-friendly beauty services. Book a convenient time.",price:7000,category:"Beauty",sellerName:"Glow by U.",emoji:"✨",business:true,createdAt:Date.now()-22000000},
-    {id:"demo7",title:"Scientific calculator",description:"A reliable calculator for class work and calculations.",price:6500,category:"Electronics",sellerName:"Ifeanyi K.",emoji:"🧮",createdAt:Date.now()-26000000},
-    {id:"demo8",title:"Laundry pickup service",description:"Laundry assistance with scheduled pickup and drop-off.",price:2000,category:"Services",sellerName:"CleanStart",emoji:"🧺",business:true,createdAt:Date.now()-30000000}
-  ];
-  let listings = [...demo];
+  let listings = [];
   let category = "All";
   let search = "";
   let sort = "newest";
@@ -25,7 +15,7 @@
     const selected = Array.from(files || []);
     if (!selected.length) return [];
     if (selected.length > maxCount) throw new Error(`Choose no more than ${maxCount} files.`);
-    if (!storage || !user) throw new Error("Sign in and configure Firebase Storage before uploading media.");
+    if (!storage || !user) throw new Error("Marketplace publishing is not connected yet. Configure Firebase and enable anonymous sign-in.");
     const urls = [];
     for (const file of selected) {
       if (!/^image\//.test(file.type)) throw new Error("Please choose image files only.");
@@ -102,7 +92,9 @@
         </div>
         <label class="form-field"><span>Description *</span><textarea name="description" maxlength="500" required placeholder="Describe the item or service, condition and pickup details..."></textarea></label>
         <label class="form-field"><span>Your display name *</span><input name="sellerName" maxlength="35" required value="${escapeHTML(user?.displayName || "")}" placeholder="Name buyers will see"></label>
-        <label class="form-field"><span>Product photos (up to 5)</span><input name="images" id="listingImages" type="file" accept="image/*" multiple><small class="upload-hint">Add up to 5 clear product photos. Maximum 5 MB per image.</small><div id="listingImagePreview" class="media-preview"></div></label>
+        <label class="form-field"><span>Meeting / pickup location *</span><input name="meetingLocation" id="meetingLocation" maxlength="140" required placeholder="e.g. ESUT main gate, Agbani"><small class="upload-hint">Tell buyers exactly where you are comfortable meeting. Choose a public, busy place.</small></label>
+        <div class="location-picker"><div class="location-search"><input id="mapSearch" type="search" placeholder="Search a place or address"><button type="button" id="findMapPlace">Find</button><button type="button" id="useMyLocation">Use my location</button></div><div id="sellerMap" aria-label="Choose meeting point on map"></div><small id="mapHint">Tap the map to drop your meeting pin. Your precise location is not requested unless you choose “Use my location”.</small><input type="hidden" name="meetingLat" id="meetingLat"><input type="hidden" name="meetingLng" id="meetingLng"></div>
+        <label class="form-field"><span>Product photos (up to 5)</span><input name="images" id="listingImages" type="file" accept="image/*" multiple><small class="upload-hint">Add up to 5 clear product photos. Maximum 5 MB per image. Images are uploaded only when Firebase is configured.</small><div id="listingImagePreview" class="media-preview"></div></label>
         <label class="form-field"><span><input type="checkbox" name="business" style="width:auto;margin-right:7px">This advertises my student business</span></label>
         <div class="form-note">Keep personal contact details private. Meet in a safe, public place when arranging an exchange. ESUTRADE is an independent student marketplace, not an official university service.</div>
         <button class="primary-btn" type="submit">Publish listing</button>
@@ -126,9 +118,10 @@
         business:data.get("business") === "on",
         createdAt:Date.now(),
         status:"available",
-        sellerUid:user?.uid || "local-demo"
+        sellerUid:user?.uid || ""
       };
-      if (!item.title || !item.description || !item.sellerName || !Number.isFinite(item.price) || item.price < 0) {
+      item.meetingLocation = String(data.get("meetingLocation") || "").trim(); item.meetingLat = Number(data.get("meetingLat")) || null; item.meetingLng = Number(data.get("meetingLng")) || null;
+      if (!item.title || !item.description || !item.sellerName || !item.meetingLocation || !Number.isFinite(item.price) || item.price < 0) {
         toast("Please check the listing details.");
         return;
       }
@@ -143,12 +136,8 @@
           return;
         }
       } else {
-        if (data.getAll("images").some(file => file && file.size)) { toast("Sign in and configure Firebase Storage to publish listing photos."); return; }
-        item.id = "local-" + Date.now();
-        listings.unshift(item);
-        const localItems = listings.filter((entry) => String(entry.id).startsWith("local-"));
-        localStorage.setItem("esutrade_local_listings", JSON.stringify(localItems));
-        toast("Saved on this device. Firebase setup is needed for online publishing.");
+        toast("Online publishing is not activated yet. Firebase configuration and anonymous sign-in must be enabled. Your listing has not been posted.");
+        return;
       }
       closeModal();
       render();
@@ -187,8 +176,12 @@
       <section class="seller-code-panel"><strong>ESUTRADE SELLER CODE</strong><strong>${escapeHTML(sellerCode)}</strong><small>Use this code to identify and share this seller's public storefront.</small>
       <div id="sellerQr" class="seller-qr"><span class="sub">${canMakeSellerCode ? "Tap below to generate seller QR" : "Seller QR is available after online account setup"}</span></div>
       <div class="seller-code-actions">${canMakeSellerCode ? `<button type="button" id="makeSellerQr">Generate QR code</button><button type="button" id="copySellerCode">Copy seller code</button><a href="${escapeHTML(sellerUrl)}" target="_blank" rel="noopener">Open storefront</a>` : '<span>Demo listing — no permanent seller identity yet</span>'}</div></section>
-      <p class="sub">Ask questions and inspect an item before agreeing to buy. Never share passwords or verification codes.</p><button class="primary-btn" id="detailClose">Close details</button>`);
+      ${item.meetingLocation ? `<div class="listing-location"><b>📍 Meeting point</b><p>${escapeHTML(item.meetingLocation)}</p>${item.meetingLat && item.meetingLng ? `<a class="directions-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.meetingLat+","+item.meetingLng)}">Get directions with Google Maps ↗</a><div id="detailMap" class="detail-map"></div>` : ""}</div>` : ""}
+      <section class="seller-ratings"><b>Seller ratings & reviews</b><div id="sellerRatingSummary">Loading seller feedback…</div><div id="sellerRatingForm"></div></section>
+      <p class="sub">Ask questions and inspect an item before agreeing to buy. Meet in a busy public place.</p><button class="primary-btn" id="detailClose">Close details</button>`);
     $("#detailClose").onclick = closeModal;
+    loadSellerRatings(item);
+    if(item.meetingLat && item.meetingLng && window.L){const map=L.map("detailMap",{scrollWheelZoom:false}).setView([item.meetingLat,item.meetingLng],16);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);L.marker([item.meetingLat,item.meetingLng]).addTo(map);setTimeout(()=>map.invalidateSize(),120);}
     if (canMakeSellerCode) {
       $("#makeSellerQr").onclick = () => {
         const box = $("#sellerQr");
@@ -202,6 +195,7 @@
       };
     }
   }
+  async function loadSellerRatings(item){const box=$("#sellerRatingSummary"),form=$("#sellerRatingForm");if(!box||!form)return;if(!db||!item.sellerUid){box.textContent="No verified seller feedback yet.";return}try{const snap=await db.ref("marketplace/sellerRatings/"+item.sellerUid).once("value");const rows=Object.entries(snap.val()||{}).map(([uid,r])=>({uid,...r}));const avg=rows.length?rows.reduce((a,r)=>a+Number(r.stars||0),0)/rows.length:0;box.innerHTML=rows.length?`<strong>${avg.toFixed(1)} / 5 ★</strong> · ${rows.length} rating(s)`:"No ratings yet — be the first to leave feedback.";if(user&&user.uid!==item.sellerUid){const own=rows.find(r=>r.uid===user.uid);form.innerHTML=own?`<p class="upload-hint">You rated this seller ${own.stars}/5. ${escapeHTML(own.comment||"")}</p>`:`<form id="sellerReviewForm"><label class="form-field"><span>Your rating</span><select name="stars" required><option value="">Choose stars</option><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Very good</option><option value="3">★★★ Okay</option><option value="2">★★ Poor</option><option value="1">★ Very poor</option></select></label><label class="form-field"><span>Review (optional)</span><textarea name="comment" maxlength="300" placeholder="Describe your experience"></textarea></label><button class="primary-btn" type="submit">Submit seller rating</button></form>`;$("#sellerReviewForm")?.addEventListener("submit",async e=>{e.preventDefault();const d=new FormData(e.currentTarget);try{await db.ref("marketplace/sellerRatings/"+item.sellerUid+"/"+user.uid).set({stars:Number(d.get("stars")),comment:String(d.get("comment")||"").trim(),createdAt:Date.now(),reviewerUid:user.uid});toast("Your seller rating was submitted.");loadSellerRatings(item)}catch(err){toast("Could not submit rating. Check database rules.")}})}else form.textContent="Sign in is hidden for now; ratings become available when a student identity is connected."}catch(e){box.textContent="Seller ratings are temporarily unavailable."}}
   function showSaved() {
     const items = listings.filter((item) => saved.has(item.id));
     const body = items.length ? items.map((item) => escapeHTML(item.title) + " — " + formatPrice(item.price)).join("<br>") : "You have not saved any listings yet.";
@@ -236,28 +230,26 @@
     render();
   };
   ["sellHero","sellTop","mobileSell","emptySell","businessBtn"].forEach((id) => { $("#" + id).onclick = openListingForm; });
-  ["accountBtn","mobileAccount"].forEach((id) => { $("#" + id).onclick = accountModal; });
+
   ["savedBtn","mobileSaved"].forEach((id) => { $("#" + id).onclick = showSaved; });
   $("#modalClose").onclick = closeModal;
   modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
   $("#year").textContent = new Date().getFullYear();
 
-  const localItems = JSON.parse(localStorage.getItem("esutrade_local_listings") || "[]");
-  listings = [...localItems, ...listings];
 
   if (firebaseConfigured) {
     try {
       const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(config);
       auth = firebase.auth();
       db = firebase.database();
-      auth.onAuthStateChanged((currentUser) => {
+      auth.onAuthStateChanged(async (currentUser) => {
         user = currentUser;
-        $("#accountBtn").textContent = currentUser ? (currentUser.displayName || "Account").split(" ")[0] : "Sign in";
+        if(!currentUser){try{await auth.signInAnonymously()}catch(error){console.warn("Anonymous browsing identity unavailable",error)}}
       });
       db.ref("marketplace/listings").on("value", (snapshot) => {
         const value = snapshot.val();
-        if (value) listings = [...localItems, ...Object.entries(value).map(([id,item]) => ({id,...item})).filter((item) => item.status !== "removed")];
+        listings = Object.entries(value || {}).map(([id,item]) => ({id,...item})).filter((item) => item.status !== "removed" && item.status !== "sold");
         render();
       }, (error) => { console.warn("ESUTRADE database read failed:", error); toast("Could not sync marketplace listings."); });
     } catch (error) {
