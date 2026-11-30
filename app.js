@@ -121,9 +121,9 @@
         status:"available",
         sellerUid:user?.uid || ""
       };
-      item.meetingLocation = String(data.get("meetingLocation") || "").trim(); item.meetingLat = Number(data.get("meetingLat")) || null; item.meetingLng = Number(data.get("meetingLng")) || null;
-      if (!item.title || !item.description || !item.sellerName || !item.meetingLocation || !Number.isFinite(item.price) || item.price < 0) {
-        toast("Please check the listing details.");
+      item.meetingLocation = String(data.get("meetingLocation") || "").trim(); item.meetingLat = data.get("meetingLat") ? Number(data.get("meetingLat")) : null; item.meetingLng = data.get("meetingLng") ? Number(data.get("meetingLng")) : null;
+      if (!item.title || !item.description || !item.sellerName || !item.meetingLocation || !Number.isFinite(item.meetingLat) || !Number.isFinite(item.meetingLng) || !Number.isFinite(item.price) || item.price < 0) {
+        toast("Complete the listing and pin your exact public meeting point on the map.");
         return;
       }
       if (db && user) {
