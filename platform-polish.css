@@ -1,0 +1,45 @@
+/* ESUTRADE 2026 commerce and community experience */
+:root{--green:#087a43;--green2:#11965a;--ink:#14251b;--muted:#68796e;--line:#e1ebe4;--bg:#f5f8f5;--mint:#e8f5ec;--surface:#fff;--shadow:0 16px 42px rgba(13,54,31,.08)}
+html{scroll-padding-top:92px;overscroll-behavior-x:none}
+body{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;touch-action:pan-y}
+button,a,input,select,textarea{touch-action:manipulation}
+.desktop-market-nav{display:flex;align-items:center;gap:clamp(10px,2vw,25px);margin-left:auto;margin-right:24px}
+.desktop-market-nav a{color:#53685b;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap;transition:color .18s}
+.desktop-market-nav a:hover,.desktop-market-nav a:focus-visible{color:var(--green)}
+.topbar{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);box-shadow:0 5px 20px rgba(15,54,31,.035)}
+.brand b{letter-spacing:-.8px}
+.hero{max-width:1320px}
+.hero h1{letter-spacing:-3.2px}
+.hero-art{isolation:isolate}
+.quick-cats{max-width:1240px}
+.cat-tile{min-height:100px;border-radius:17px;box-shadow:0 4px 16px rgba(19,63,36,.025)}
+.cat-tile.active{box-shadow:inset 0 0 0 1px #b6dfc4,0 8px 20px rgba(8,122,67,.07)}
+.market-section{max-width:1240px}
+.section-heading{align-items:center}
+.filterbar{position:sticky;top:78px;z-index:10;padding:10px 0;background:rgba(245,248,245,.94);backdrop-filter:blur(12px)}
+.searchbox{box-shadow:0 4px 15px rgba(20,50,30,.035)}
+.listing-grid{gap:19px}
+.listing-card{border-radius:18px;box-shadow:0 4px 18px rgba(20,50,30,.035)}
+.listing-photo{height:185px}
+.listing-info{padding:15px}
+.listing-info h3{font-size:14px;line-height:1.35}
+.listing-stock{margin-top:8px;color:#287148;font-size:10px;font-weight:800}
+.listing-stock.out-of-stock{color:#b42335}
+.seller{font-size:10px}
+.business-banner{box-shadow:0 20px 50px rgba(5,93,53,.13)}
+.hub-wrap{max-width:1240px}
+.hub-hero{border-radius:24px;box-shadow:0 18px 48px rgba(5,65,35,.12)}
+.hub-layout{gap:18px}
+.hub-side,.hub-panel{border-radius:18px}
+.hub-nav button,.module-card{transition:transform .18s,box-shadow .18s,border-color .18s}
+.hub-nav button:hover,.module-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,65,35,.08)}
+.modal{border:1px solid #e8eee9}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus,.searchbox:focus-within{border-color:#76bd91;box-shadow:0 0 0 3px rgba(8,122,67,.09);outline:0}
+.form-note{border:1px solid #dceee2}
+footer{background:#fff}
+.powered-by{letter-spacing:.5px}
+.mobile-nav{box-shadow:0 -8px 28px rgba(15,54,31,.07)}
+/* Prevent page zoom gestures while leaving editable fields and map gestures available. */
+@media(max-width:850px){.desktop-market-nav{gap:12px;margin-right:12px}.desktop-market-nav a{font-size:10px}.listing-photo{height:165px}}
+@media(max-width:620px){.desktop-market-nav{display:none}.filterbar{top:64px}.listing-photo{height:142px}.listing-grid{gap:11px}.listing-card{border-radius:14px}.listing-info{padding:11px}.section-heading{align-items:flex-start}.business-banner{box-shadow:0 14px 32px rgba(5,93,53,.12)}}
+@media(min-width:1100px){.listing-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
