@@ -76,7 +76,7 @@ if(configured){try{
   ["groups","communities","channels"].forEach(k=>bind("ecosystem/"+k,k));
   bind("ecosystem/posts","posts");
   bind("ecosystem/statuses","statuses",x=>Number(x.expires||0)>Date.now());
-  ["groupbuy","swap","gigs","wanted","errands"].forEach(k=>bind("ecosystem/requests/"+k,"requests",x=>x.kind===k));
+  db.ref("ecosystem/requests").on("value",snap=>{state.requests=Object.entries(snap.val()||{}).flatMap(([kind,items])=>Object.entries(items||{}).map(([id,x])=>({id,kind,...x})));save();if(active==="home"||["groupbuy","swap","gigs","wanted","errands"].includes(active))render()},err=>{console.warn("Request board sync failed",err);toast("Could not sync campus requests. Check Firebase rules.")});
   render();
  });
  }catch(e){console.warn("Firebase init:",e);toast("Firebase could not start. Check the Web App configuration.")}}
