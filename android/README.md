@@ -1,0 +1,1 @@
+# ESUTRADE Android\nIndependent native Android project and APK release. Bundle its own assets; do not load website/PWA UI files. Share Firebase backend only.
