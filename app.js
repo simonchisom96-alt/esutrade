@@ -225,9 +225,9 @@
     document.querySelectorAll(".cat-tile").forEach((button) => button.classList.toggle("active", button.dataset.category === "All"));
     render();
   };
-  ["sellHero","sellTop","mobileSell","emptySell","businessBtn"].forEach((id) => { $("#" + id).onclick = openListingForm; });
+  ["sellHero","sellTop","mobileSell","emptySell","businessBtn"].forEach((id) => { const element = $("#" + id); if (element) element.onclick = openListingForm; });
 
-  ["savedBtn","mobileSaved"].forEach((id) => { $("#" + id).onclick = showSaved; });
+  ["savedBtn","mobileSaved"].forEach((id) => { const element = $("#" + id); if (element) element.onclick = showSaved; });
   $("#modalClose").onclick = closeModal;
   modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
