@@ -25,7 +25,7 @@ async function upload(file,folder,maxBytes,allowVideo=false){if(!authReady())thr
 async function publish(path,value){if(db&&user){const payload={...value,ownerUid:value.ownerUid||user.uid};const ref=await db.ref(path).push(payload);return ref.key}return null}
 function nav(){ $("#hubNav").innerHTML=modules.map(m=>'<button data-module="'+m[0]+'" class="'+(active===m[0]?"active":"")+'"><span>'+m[1]+'</span>'+m[2]+'</button>').join("")}
 function cards(){return '<div class="module-grid">'+modules.map(m=>'<button class="module-card" data-module="'+m[0]+'"><span class="emoji">'+m[1]+'</span><b>'+m[2]+'</b><small>'+m[3]+'</small><span class="state">'+m[4]+'</span></button>').join("")+'</div>'}
-function panel(title,desc,html){$("#hubContent").innerHTML='<div class="hub-main-head"><div><h2>'+title+'</h2><p>'+desc+'</p></div><span class="account-chip">'+(user?"Open access · Guest session":"Open access")+'</span></div>'+html}
+function panel(title,desc,html){$("#hubContent").innerHTML='<div class="hub-main-head"><div><h2>'+title+'</h2><p>'+desc+'</p></div><span class="account-chip">'+"Open community"+'</span></div>'+html}
 function profileForm(kind){
  const label={groups:"Group",communities:"Community",channels:"Channel"}[kind];
  const field={groups:"What is this group for?",communities:"What brings this community together?",channels:"What updates will this channel share?"}[kind];
@@ -56,7 +56,7 @@ save();toast(db&&user?"Published to the ESUTRADE community.":"Saved locally for 
 }catch(err){console.error(err);toast(err.message||"Could not save. Check your connection and Firebase setup.")}});
 $("#hubContent").addEventListener("click",async e=>{
  const join=e.target.closest("[data-join-space]");
- if(join){const id=join.dataset.joinSpace,kind=join.dataset.spaceKind,arr=kind==="groups"?joinedGroups:followedSpaces,has=arr.includes(id);if(has)arr.splice(arr.indexOf(id),1);else arr.push(id);localStorage.setItem(kind==="groups"?"esutrade_joined_groups":"esutrade_followed_spaces",JSON.stringify(arr));if(db&&user){try{await db.ref("ecosystemSpaceMembers/"+id+"/"+user.uid).set(has?null:true)}catch(err){toast("Saved on this device; cloud membership could not sync.")}}render();return;}
+ if(join){const id=join.dataset.joinSpace,kind=join.dataset.spaceKind,arr=kind==="groups"?joinedGroups:followedSpaces,has=arr.includes(id);if(has)arr.splice(arr.indexOf(id),1);else arr.push(id);localStorage.setItem(kind==="groups"?"esutrade_joined_groups":"esutrade_followed_spaces",JSON.stringify(arr));if(db&&user){try{await db.ref("userSpaces/"+user.uid+"/"+kind+"/"+id).set(has?null:true)}catch(err){toast("Membership could not sync to Firebase.")}}render();return;}
  const b=e.target.closest("[data-module]");if(b){active=b.dataset.module;render()}
 });
 document.querySelectorAll("[data-hub-action]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.hubAction;render();$("#hubContent").scrollIntoView({behavior:"smooth",block:"start"})}));render();setTimeout(()=>$("#esutradeBoot")?.classList.add("is-hidden"),1300);$("#homeLink").addEventListener("click",()=>{active="home";render();$("#hubContent").scrollIntoView({behavior:"smooth",block:"start"})});
@@ -68,6 +68,7 @@ if(configured){try{
   user=u;
   if(!u){try{await auth.signInAnonymously();return}catch(e){console.warn("Background guest session unavailable",e);toast("Cloud guest access is unavailable. Check Firebase anonymous authentication.")}}
   if(!user||!db)return;
+  db.ref("userSpaces/"+user.uid).on("value",snap=>{const spaces=snap.val()||{};joinedGroups=Object.keys(spaces.groups||{}).filter(id=>spaces.groups[id]===true);followedSpaces=[...Object.keys(spaces.communities||{}),...Object.keys(spaces.channels||{})].filter(id=>(spaces.communities||{})[id]===true||(spaces.channels||{})[id]===true);localStorage.setItem("esutrade_joined_groups",JSON.stringify(joinedGroups));localStorage.setItem("esutrade_followed_spaces",JSON.stringify(followedSpaces));render()});
   const bind=(path,key,filter)=>db.ref(path).on("value",snap=>{
    const values=Object.entries(snap.val()||{}).map(([id,x])=>({id,...x}));
    state[key]=filter?values.filter(filter):values;
