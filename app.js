@@ -71,6 +71,7 @@
           <span class="listing-category">${escapeHTML(item.category || "Other")}</span>
           <h3>${escapeHTML(item.title)}</h3>
           <p class="listing-desc">${escapeHTML(item.description)}</p>
+          ${Number.isFinite(Number(item.stock)) ? `<div class="listing-stock ${Number(item.stock)===0?"out-of-stock":""}">${Number(item.stock)===0?"Out of stock":`${Number(item.stock)} available`}</div>` : ""}
           <div class="listing-bottom"><strong class="price">${formatPrice(item.price)}</strong><button class="contact-btn" data-details="${escapeHTML(item.id)}">View details</button></div>
           <div class="seller"><span class="seller-dot">${escapeHTML((item.sellerName || "E").charAt(0).toUpperCase())}</span>${escapeHTML(item.sellerName || "ESUT seller")}</div>${item.meetingLocation ? `<div class="listing-meetup">📍 ${escapeHTML(item.meetingLocation)}</div>` : ""}
         </div>
@@ -122,6 +123,8 @@
         category:String(data.get("category")),
         price:Number(data.get("price")),
         description:String(data.get("description")).trim(),
+        stock:Math.max(0,Math.floor(Number(data.get("stock")||0))),
+        stockStatus:String(data.get("stockStatus")||"in-stock"),
         sellerName:String(data.get("sellerName")).trim(),
         imageURLs:[],
         business:data.get("business") === "on",
@@ -259,6 +262,6 @@
   const launchScreen = $("#esutradeBoot");
   if (launchScreen) setTimeout(() => launchScreen.classList.add("is-hidden"), 1300);
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.getRegistrations().then(registrations => registrations.forEach(registration => registration.unregister())).catch(() => {});
   }
 })();
