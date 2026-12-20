@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#087a43"><meta name="description" content="ESUTRADE — the campus marketplace for ESUT students to buy, sell and advertise their businesses.">
   <title>ESUTRADE — ESUT Campus Marketplace</title>
-  <link rel="manifest" href="manifest.json"><link rel="icon" href="assets/esutrade-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/esutrade-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="ecosystem.css"><link rel="stylesheet" href="styles.css">
-</head>
+<link rel="stylesheet" href="platform-polish.css"></head>
 <body>
   <div id="esutradeBoot" class="esutrade-boot" aria-label="Loading ESUTRADE"><div class="boot-inner"><img src="assets/esutrade-mark.svg" alt=""><strong>ESUTRADE</strong><span>YOUR CAMPUS. YOUR ECONOMY.</span><i class="boot-spinner"></i></div></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="ESUTRADE home"><img src="assets/esutrade-mark.svg" alt="ESUTRADE"><span><b>ESU<span>TRADE</span></b><small>THE ESUT MARKETPLACE</small></span></a>
-    <div class="top-actions"><button class="icon-btn" id="savedBtn" aria-label="Saved listings">♡ <span class="desktop-only">Saved</span></button><a class="profile-btn ecosystem-link" href="#community-hub">Campus hub</a></div>
+    <nav class="desktop-market-nav" aria-label="Main navigation"><a href="#market">Marketplace</a><a href="#community-hub">Community</a><a href="ecosystem.html">Stores & Groups</a><a href="campus-map.html">Campus Map</a></nav><div class="top-actions"><button class="icon-btn" id="savedBtn" aria-label="Saved listings">♡ <span class="desktop-only">Saved</span></button><a class="profile-btn ecosystem-link" href="#community-hub">Campus hub</a></div>
   </header>
   <main>
     <section class="hero">
@@ -52,5 +52,5 @@
   <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></section></div>
   <div class="toast" id="toast" role="status"></div>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
-  <script src="firebase-config.js"></script><script src="app.js"></script><script src="ecosystem.js"></script>
+  <script src="firebase-config.js"></script><script src="app.js"></script><script src="ecosystem.js"></script><script src="platform-controls.js"></script>
 </body></html>
