@@ -8,7 +8,7 @@ ESUTRADE is being developed as a campus-first student marketplace and community 
 - New ecosystem hub at `ecosystem.html` with navigation mapped to the supplied 25-page ESUT Campus Super-App blueprint.
 - Interactive local-preview modules for campus feed posts, 24-hour status demos, group creation, group-buy requests, barter/skill-swap requests and student gig notices.
 - Shared “powered by simon says.ai” footer on both current pages.
-- PWA shell caching includes the ecosystem hub.
+- The web shell is being prepared for a dedicated Android APK wrapper; PWA installation and service-worker caching are not used.
 - Temporary ESUT-inspired SVG mark (not the official ESUT crest).
 
 ## UX and seller identity additions
@@ -40,7 +40,7 @@ The starter security rules in `database.rules.json` are prepared but have not be
 - Replace the temporary mark with an approved official ESUT logo asset before public launch.
 - Test on Android Chrome and the chosen Cloudflare Pages deployment before inviting users.
 
-## Development sequence
+## Latest interface pass\n- Added a persistent desktop navigation path for Marketplace, Community, Stores & Groups, and Campus Map.\n- Added a unified responsive visual-polish layer across the marketplace, ecosystem, community, chat, profile, seller and campus-map pages.\n- Disabled page-level pinch/keyboard zoom gestures and retained editable form fields; map controls remain available for map navigation.\n- Added stock quantity and availability fields to new marketplace listings and stock display on listing cards.\n- Removed the web manifest and service worker assets and added service-worker retirement on the marketplace page.\n- Seller ratings and written seller feedback already exist in the current code, but they are not yet verified against completed orders.\n\n## Current blockers before a full public launch\n- `firebase-config.js` still contains placeholder Web App credentials. Until the real public Firebase Web App config is entered and auth/storage/database rules are tested, cloud accounts, cross-device listings, media, chat and shared groups cannot be relied on.\n- Several ecosystem modules are local previews, not live multi-user services.\n- No Android wrapper project or signed APK is included in this repository yet. The Android WebView wrapper and bundled-asset/update mechanism still need to be added and built; the ESI Android wrapper source is needed to reproduce its update flow accurately.\n\n## Development sequence
 1. Complete Firebase configuration, account/profile and student verification.
 2. Build one secured real-time messaging engine reused by direct chats, groups, communities, channels, status replies and marketplace enquiries.
 3. Add cloud-backed feeds, status privacy/expiry, group invites, moderation, reporting and notifications.
