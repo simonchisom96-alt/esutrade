@@ -1,0 +1,1 @@
+# ESUTRADE PWA\nIndependent PWA client. Maintain its own UI files, build and release; share only the Firebase backend.
